@@ -79,7 +79,8 @@ class Downloads(
         val request = DownloadManager.Request(Uri.parse(serverDownloadUrl))
             .setTitle(title(item)).setDescription("Spice")
             .addRequestHeader("Authorization", token)
-            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
+            // Hidden: the app's own Live Update (DownloadLiveUpdate) shows every download in one notification instead.
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN)
             .setDestinationUri(Uri.fromFile(File(filesDir, name)))
             .setAllowedOverMetered(!wifi).setAllowedOverRoaming(!wifi)
         val id = runCatching { manager.enqueue(request) }.getOrElse { return false }

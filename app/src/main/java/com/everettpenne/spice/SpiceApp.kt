@@ -43,6 +43,9 @@ class Graph(app: Context) {
     val downloads = com.everettpenne.spice.data.Downloads(app, java.io.File(app.getExternalFilesDir(null) ?: app.filesDir, "downloads").apply { mkdirs() }, http,
         auth = { sessions.session.value?.token?.let { api.authHeader(it) } }, posterUrl = { urls.poster(it, 400) }, wifiOnly = { settings.wifiOnlyDownloads.value }, scope = scope)
 
+    /** Downloads in progress as one Live Update (the status bar chip, and Uno's island). */
+    val downloadLiveUpdate = com.everettpenne.spice.data.DownloadLiveUpdate(app, downloads, scope).also { it.start() }
+
     /** Saves an item for watching or listening with no connection. False when there is no session to ask the server with. */
     fun download(item: com.everettpenne.spice.data.model.JfItem): Boolean = urls.download(item.id)?.let { downloads.download(item, it) } ?: false
 }
