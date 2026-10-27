@@ -7,12 +7,16 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.Icon
+import android.net.Uri
 import android.os.Bundle
 import android.util.Rational
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -26,17 +30,26 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private var inPip = false
+    /** A launcher shortcut's own address (spice://downloads, ...), handed to the Compose root and cleared once used. */
+    private var deepLink by mutableStateOf<Uri?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT), navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT))
-        setContent { SpiceRoot() }
+        if (savedInstanceState == null) deepLink = intent?.data
+        setContent { SpiceRoot(deepLink, onDeepLinkHandled = { deepLink = null }) }
         // Keep the PiP play/pause icon in step with playback while the small window is showing.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 PlaybackStatus.now.collect { if (inPip) setPictureInPictureParams(pipParams(it.isPlaying)) }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        deepLink = intent.data
     }
 
     /** Leaving the app while a video plays shrinks it into a 16:9 picture-in-picture window; music keeps backgrounding as before. */

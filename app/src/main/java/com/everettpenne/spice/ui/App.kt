@@ -37,7 +37,7 @@ object Routes {
 }
 
 @Composable
-fun SpiceRoot() {
+fun SpiceRoot(deepLink: Uri? = null, onDeepLinkHandled: () -> Unit = {}) {
     SpiceTheme {
         val updater = com.everettpenne.updater.Updater.get(LocalContext.current, com.everettpenne.updater.UpdateConfig("everettpenne/Spice", com.everettpenne.spice.BuildConfig.VERSION_NAME))
         // Debug builds skip the launch check so the emulator tests never meet a dialog; Settings > Check for Updates still works there.
@@ -53,6 +53,18 @@ fun SpiceRoot() {
         // Signing out (here or by the server ending the session) always lands on the sign-in screen, and signing in lands on Home.
         LaunchedEffect(signedIn) {
             if (!signedIn) navController.navigate(Routes.LOGIN) { popUpTo(navController.graph.id) { inclusive = true }; launchSingleTop = true }
+        }
+
+        // A launcher shortcut's own address. It waits for a session: signed out, the sign-in screen is the right place to land.
+        LaunchedEffect(deepLink, signedIn) {
+            val link = deepLink ?: return@LaunchedEffect
+            if (!signedIn) return@LaunchedEffect
+            when (link.host) {
+                "downloads" -> navController.navigate(Routes.DOWNLOADS) { launchSingleTop = true }
+                "library" -> navController.navigate(Routes.LIBRARY) { launchSingleTop = true }
+                "search" -> navController.navigate(Routes.SEARCH) { launchSingleTop = true }
+            }
+            onDeepLinkHandled()
         }
 
         val nav = remember(navController) {
