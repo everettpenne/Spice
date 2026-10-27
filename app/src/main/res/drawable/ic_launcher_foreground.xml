@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The eye, its pupil cut out (a hole, so the background shows through), over the orange dune line. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M26.67,61.46C26.19,49.41 36.45,37.94 50.76,37.80C65.34,37.66 79.65,46.58 81.67,58.99C81.94,62.91 80.73,66.15 78.30,68.96C70.51,68.51 64.95,62.40 56.47,63.73C46.84,65.25 38.48,56.53 26.67,61.46ZM44.01,51.84C44.01,44.98 48.48,39.42 54.00,39.42C59.52,39.42 63.99,44.98 63.99,51.84C63.99,58.70 59.52,64.26 54.00,64.26C48.48,64.26 44.01,58.70 44.01,51.84Z" android:fillType="evenOdd">
-        <aapt:attr name="android:fillColor"><gradient android:startX="42.24" android:startY="30.01" android:endX="65.76" android:endY="76.91" android:type="linear"><item android:offset="0" android:color="#FF9BE4FF"/><item android:offset="0.5" android:color="#FF00A4DC"/><item android:offset="1" android:color="#FFAA5CC3"/></gradient></aapt:attr>
-    </path>
-    <path android:pathData="M26.67,61.46C38.48,56.53 46.84,65.25 56.46,63.73C66.09,62.21 71.96,70.31 81.59,68.79" android:strokeWidth="2.82" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000">
-        <aapt:attr name="android:strokeColor"><gradient android:startX="45.95" android:startY="48.15" android:endX="62.30" android:endY="80.76" android:type="linear"><item android:offset="0.2552" android:color="#FFFF6633"/><item android:offset="0.4617" android:color="#FF00A4DC"/><item android:offset="0.7679" android:color="#FFFF9125"/></gradient></aapt:attr>
-    </path>
+<group android:translateX="0" android:translateY="-1" android:scaleX="1.04" android:scaleY="1.04" android:pivotX="54" android:pivotY="54">
+<group android:translateX="0" android:translateY="3.4">
+<path android:pathData="M26.67,61.46C26.19,49.41 36.45,37.94 50.76,37.80C65.34,37.66 79.65,46.58 81.67,58.99C81.94,62.91 80.73,66.15 78.30,68.96C70.51,68.51 64.95,62.40 56.47,63.73C46.84,65.25 38.48,56.53 26.67,61.46ZM44.01,51.84C44.01,44.98 48.48,39.42 54.00,39.42C59.52,39.42 63.99,44.98 63.99,51.84C63.99,58.70 59.52,64.26 54.00,64.26C48.48,64.26 44.01,58.70 44.01,51.84Z" android:fillType="evenOdd" android:fillColor="#1A0B55" android:fillAlpha="0.1"></path>
+<path android:pathData="M26.67,61.46C38.48,56.53 46.84,65.25 56.46,63.73C66.09,62.21 71.96,70.31 81.59,68.79" android:strokeColor="#1A0B55" android:strokeWidth="3.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.1"></path>
+</group>
+<group android:translateX="0" android:translateY="2.3">
+<path android:pathData="M26.67,61.46C26.19,49.41 36.45,37.94 50.76,37.80C65.34,37.66 79.65,46.58 81.67,58.99C81.94,62.91 80.73,66.15 78.30,68.96C70.51,68.51 64.95,62.40 56.47,63.73C46.84,65.25 38.48,56.53 26.67,61.46ZM44.01,51.84C44.01,44.98 48.48,39.42 54.00,39.42C59.52,39.42 63.99,44.98 63.99,51.84C63.99,58.70 59.52,64.26 54.00,64.26C48.48,64.26 44.01,58.70 44.01,51.84Z" android:fillType="evenOdd" android:fillColor="#1A0B55" android:fillAlpha="0.14"></path>
+<path android:pathData="M26.67,61.46C38.48,56.53 46.84,65.25 56.46,63.73C66.09,62.21 71.96,70.31 81.59,68.79" android:strokeColor="#1A0B55" android:strokeWidth="3.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.14"></path>
+</group>
+<group android:translateX="0" android:translateY="1.3">
+<path android:pathData="M26.67,61.46C26.19,49.41 36.45,37.94 50.76,37.80C65.34,37.66 79.65,46.58 81.67,58.99C81.94,62.91 80.73,66.15 78.30,68.96C70.51,68.51 64.95,62.40 56.47,63.73C46.84,65.25 38.48,56.53 26.67,61.46ZM44.01,51.84C44.01,44.98 48.48,39.42 54.00,39.42C59.52,39.42 63.99,44.98 63.99,51.84C63.99,58.70 59.52,64.26 54.00,64.26C48.48,64.26 44.01,58.70 44.01,51.84Z" android:fillType="evenOdd" android:fillColor="#1A0B55" android:fillAlpha="0.2"></path>
+<path android:pathData="M26.67,61.46C38.48,56.53 46.84,65.25 56.46,63.73C66.09,62.21 71.96,70.31 81.59,68.79" android:strokeColor="#1A0B55" android:strokeWidth="3.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0.2"></path>
+</group>
+<path android:pathData="M26.67,61.46C26.19,49.41 36.45,37.94 50.76,37.80C65.34,37.66 79.65,46.58 81.67,58.99C81.94,62.91 80.73,66.15 78.30,68.96C70.51,68.51 64.95,62.40 56.47,63.73C46.84,65.25 38.48,56.53 26.67,61.46ZM44.01,51.84C44.01,44.98 48.48,39.42 54.00,39.42C59.52,39.42 63.99,44.98 63.99,51.84C63.99,58.70 59.52,64.26 54.00,64.26C48.48,64.26 44.01,58.70 44.01,51.84Z" android:fillType="evenOdd"><aapt:attr name="android:fillColor"><gradient android:startX="54" android:startY="36" android:endX="54" android:endY="70" android:type="linear"><item android:offset="0" android:color="#FFFFFFFF"/><item android:offset="1" android:color="#FFD9ECFF"/></gradient></aapt:attr></path>
+<path android:pathData="M26.67,61.46C38.48,56.53 46.84,65.25 56.46,63.73C66.09,62.21 71.96,70.31 81.59,68.79" android:strokeWidth="3.2" android:strokeLineCap="round" android:strokeLineJoin="round"><aapt:attr name="android:strokeColor"><gradient android:startX="26" android:startY="60" android:endX="82" android:endY="70" android:type="linear"><item android:offset="0" android:color="#FFFFB347"/><item android:offset="0.5" android:color="#FFFF7A33"/><item android:offset="1" android:color="#FFFFB347"/></gradient></aapt:attr></path>
+</group>
 </vector>

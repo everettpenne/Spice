@@ -1,4 +1,4 @@
-<img src="docs/icon.png" alt="Spice logo: a blue eye with its pupil cut out, over an orange dune line" width="128" align="right" />
+<img src="docs/icon.png" alt="Spice app icon: a white eye with its pupil cut out, over an orange dune line, on a blue-violet gradient" width="128" align="right" />
 
 # Spice
 

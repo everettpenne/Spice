@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The same mark in one colour, for Android's themed icons: the eye with its pupil cut out, and the dune line. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M26.67,58.89C26.19,49.41 36.45,37.94 50.76,37.80C65.34,37.66 79.65,46.58 81.67,58.99C81.94,62.91 80.73,66.15 78.30,66.39C70.51,65.95 64.95,59.83 56.47,61.17C46.84,62.69 38.48,53.97 26.67,58.89ZM44.01,51.84C44.01,44.98 48.48,39.42 54.00,39.42C59.52,39.42 63.99,44.98 63.99,51.84C63.99,58.70 59.52,64.26 54.00,64.26C48.48,64.26 44.01,58.70 44.01,51.84Z" android:fillType="evenOdd" android:fillColor="#FF000000"/>
-    <path android:pathData="M26.67,61.46C38.48,56.53 46.84,65.25 56.46,63.73C66.09,62.21 71.96,70.31 81.59,68.79" android:strokeWidth="2.82" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FF000000" android:fillColor="#00000000"/>
+<path android:pathData="M26.67,61.46C26.19,49.41 36.45,37.94 50.76,37.80C65.34,37.66 79.65,46.58 81.67,58.99C81.94,62.91 80.73,66.15 78.30,68.96C70.51,68.51 64.95,62.40 56.47,63.73C46.84,65.25 38.48,56.53 26.67,61.46ZM44.01,51.84C44.01,44.98 48.48,39.42 54.00,39.42C59.52,39.42 63.99,44.98 63.99,51.84C63.99,58.70 59.52,64.26 54.00,64.26C48.48,64.26 44.01,58.70 44.01,51.84Z" android:fillType="evenOdd" android:fillColor="#000000"></path>
+<path android:pathData="M26.67,61.46C38.48,56.53 46.84,65.25 56.46,63.73C66.09,62.21 71.96,70.31 81.59,68.79" android:strokeColor="#000000" android:strokeWidth="3.2" android:strokeLineCap="round" android:strokeLineJoin="round"></path>
 </vector>
