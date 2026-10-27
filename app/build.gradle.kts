@@ -17,8 +17,8 @@ android {
         applicationId = "com.everettpenne.spice"
         minSdk = 31
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.9.2"
+        versionCode = 22
+        versionName = "0.10.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
@@ -59,6 +59,8 @@ dependencies {
     // In-app updates from GitHub releases: also ../Glass.
     implementation("com.everettpenne:updater")
     implementation("com.everettpenne:media")
+    // The full-screen video player (gestures, speed, tracks, subtitles): also ../Glass.
+    implementation("com.everettpenne:player")
     // The suite's built-in browser (Glass).
     implementation("com.everettpenne:browser")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")

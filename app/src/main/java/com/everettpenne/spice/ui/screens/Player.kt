@@ -66,6 +66,8 @@ import com.everettpenne.spice.playback.PlaybackMeta
 import com.everettpenne.spice.playback.PlaybackService
 import com.everettpenne.spice.ui.components.*
 import com.everettpenne.glass.GlassButton
+import com.everettpenne.player.PlayerContent as GlassPlayer
+import com.everettpenne.player.PlayerOptions
 import com.everettpenne.glass.GlassSheet
 import com.everettpenne.glass.IosType
 import com.everettpenne.spice.ui.theme.Spice
@@ -233,6 +235,16 @@ private fun PlayerContent(item: JfItem, nav: Navigator, onBack: () -> Unit, onSw
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
 
     val video: @Composable (Boolean) -> Unit = { compact ->
+        // Full screen (landscape) is Glass's player: swipe to seek, brightness and volume, hold for 2x, speed, tracks, fit or fill, lock. The small
+        // picture above the details in portrait keeps Spice's compact controls, which suit a 16:9 box. Spice still decides the turn and the small
+        // window itself, so those buttons call back here.
+        if (!compact && controller != null && !failed && !pipActive) Box(Modifier.fillMaxSize()) {
+            GlassPlayer(controller, activity?.window, onClose = ::leave, title = item.seriesName ?: item.name, options = PlayerOptions(
+                manageOrientation = false, showRepeat = false, onRotate = ::toggleFullscreen,
+                onPictureInPicture = { (activity as? com.everettpenne.spice.MainActivity)?.enterPip() }))
+            notice?.let { Text(it, color = Color.White, style = MaterialTheme.typography.bodySmall, maxLines = 1, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp)
+                .background(Color.Black.copy(alpha = .6f), CircleShape).padding(horizontal = 14.dp, vertical = 8.dp)) }
+        } else
         Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { controlsVisible = !controlsVisible }) {
             AndroidView(factory = { ctx ->
                 PlayerView(ctx).apply { useController = false; resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT; setShutterBackgroundColor(android.graphics.Color.BLACK) }

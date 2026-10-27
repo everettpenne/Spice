@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Background playback: a foreground service of type mediaPlayback keeps the sound going when you switch apps, with a notification to control it. -->
@@ -52,5 +53,8 @@
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
         </service>
+
+        <!-- Glass's player brings a media service of its own for apps that have none; Spice plays through PlaybackService above. -->
+        <service android:name="com.everettpenne.player.PlayerService" tools:node="remove" />
     </application>
 </manifest>
