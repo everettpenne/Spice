@@ -21,4 +21,4 @@ object Spice {
 
 @Composable
 fun SpiceTheme(content: @Composable () -> Unit) =
-    GlassTheme(GlassColors(accent = Spice.accent, red = Spice.red, green = Spice.green), content)
+    GlassTheme(GlassColors(accent = Spice.accent, red = Spice.red, green = Spice.green), appearance = com.everettpenne.glass.rememberGlassLookSetting().appearance, content = content)

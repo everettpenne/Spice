@@ -51,6 +51,10 @@ fun SettingsScreen(onBack: () -> Unit, onSignedOut: () -> Unit, onDownloads: () 
                 Row(session?.userName ?: "-", Icons.Rounded.Person, "Signed in on this device")
                 NavRow(Icons.Rounded.Logout, "Sign Out", null) { confirmSignOut = true }
             }
+            // The suite's look (Uno Launcher's): Standard, Frosted Glass, Hyper Glass, and Reduce Transparency.
+            Group("Look", footer = "The same looks as Uno Launcher. Reduce Transparency draws plain cards instead of glass, in every look.") {
+                com.everettpenne.glass.GlassLookRows(com.everettpenne.glass.rememberGlassLookSetting())
+            }
             Group("Playback", footer = "Direct play sends the original file, with no quality loss and no work for the server. If the phone cannot play it, Spice asks the server to transcode instead.") {
                 SwitchRow(Icons.Rounded.PlayArrow, "Try Direct Play First", direct && !force) { graph.settings.setDirectPlay(it); if (it) graph.settings.setForceTranscode(false) }
                 SwitchRow(Icons.Rounded.Speed, "Always Transcode", force) { graph.settings.setForceTranscode(it); if (it) graph.settings.setDirectPlay(false) }
